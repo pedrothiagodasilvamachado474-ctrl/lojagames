@@ -1,0 +1,36 @@
+<form id="loginForm">
+    <input type="email" id="email" placeholder="E-mail" required>
+    <input type="password" id="senha" placeholder="Senha" required>
+    <button type="submit">Entrar</button>
+</form>
+
+<script>
+const SUPABASE_URL = "https://atigzwulqcjzezyurvme.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF0aWd6d3VscWNqemV6eXVydm1lIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY4NjYzMTMsImV4cCI6MjA5MjQ0MjMxM30.OBCDhnsAyUtaeiE-h-fJyIzK9p2KUO822hDv2zbgikU"
+
+
+const supabaseClient = supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
+
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("senha").value;
+
+    const { error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+    });
+
+    if (error) {
+        alert("E-mail ou senha inválidos!");
+        return;
+    }
+
+    // Login realizado com sucesso
+    window.location.href = "index.html";
+});
+</script>
